@@ -10,7 +10,7 @@ name: Windows MSIX build
 
 on:
   push:
-    branches: [master]
+    branches: [master, nodcut-pilot]
     paths:
       - 'windows/**'
       - '.github/workflows/windows-msix.yml'
