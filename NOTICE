@@ -5,6 +5,14 @@ Licensed under the GNU Affero General Public License v3.0 only (see LICENSE).
 Original project: https://github.com/Raktim94/nodedr-restaurant-pos
 Official site:    https://orderrestro.nodedr.com/
 
+MODIFIED VERSION
+This is a modified version of Nodedr OrderRestro made for one NodCut restaurant
+pilot. It is not the official Nodedr release and is not endorsed by Nodedr.
+Changes (2026-12-02, Abdul): automatic kitchen-ticket printing with retry,
+Cyrillic code pages, online ordering page /online/<token>, Uzbek locale, UZS
+formatting. See docs/nodcut-pilot/README.md and the git history for the files
+changed and the date of each change.
+
 NETWORK USE (AGPL-3.0 section 13)
 If you run a modified version of this program as a service that other people
 use over a network, you must offer those users the Corresponding Source of your
