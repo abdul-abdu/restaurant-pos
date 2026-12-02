@@ -79,6 +79,17 @@ const LOOKALIKES: Record<string, string> = {
   '…': '...',
   '•': '*',
   '₹': 'Rs.',
+  // Uzbek Latin: oʻ / gʻ are written with a modifier letter (U+02BB/U+02BC).
+  ʻ: "'",
+  ʼ: "'",
+  // Uzbek Cyrillic letters missing from CP866/CP1251: nearest Russian letter
+  // keeps the word readable in the kitchen ("Қовурма" -> "Ковурма").
+  Қ: 'К',
+  қ: 'к',
+  Ғ: 'Г',
+  ғ: 'г',
+  Ҳ: 'Х',
+  ҳ: 'х',
   ' ': ' ',
 };
 

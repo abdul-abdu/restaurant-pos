@@ -2,13 +2,14 @@
 
 import { use, useDeferredValue, useEffect } from "react";
 import { LocaleMessages, useI18n } from "./context";
-import { DEFAULT_LOCALE, LOCALE_TAGS, type Locale } from "./locales";
+import { DEFAULT_LOCALE, htmlLang, type Locale } from "./locales";
 
 const load = {
   es: () => import("./staff/es.json"),
   fr: () => import("./staff/fr.json"),
   it: () => import("./staff/it.json"),
   pt: () => import("./staff/pt.json"),
+  uz: () => import("./staff/uz.json"),
 };
 type TranslatedLocale = keyof typeof load;
 const catalogs = new Map<TranslatedLocale, Promise<Record<string, string>>>();
@@ -29,7 +30,7 @@ export function StaffLocaleProvider({ children }: { children: React.ReactNode })
   const messages = locale === "en" ? undefined : use(catalog(locale));
   useEffect(() => {
     const previous = document.documentElement.lang;
-    document.documentElement.lang = LOCALE_TAGS[locale];
+    document.documentElement.lang = htmlLang(locale);
     return () => { document.documentElement.lang = previous; };
   }, [locale]);
   return (

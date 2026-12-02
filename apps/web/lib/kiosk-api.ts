@@ -47,7 +47,7 @@ export interface KioskMenu {
   country: string;
   taxMode: "INCLUSIVE" | "EXCLUSIVE";
   taxLabel: string;
-  services: { dineIn: boolean; takeaway: boolean };
+  services: { dineIn: boolean; takeaway: boolean; delivery?: boolean; confirmByPhone?: boolean };
   categories: KioskMenuCategory[];
 }
 export interface KioskOrderResult {
@@ -59,6 +59,8 @@ export interface KioskOrderResult {
   taxAmount: string;
   totalAmount: string;
   paid: false;
+  /** Online orders: staff will phone the guest before the kitchen starts. */
+  pendingConfirmation?: boolean;
 }
 
 export type KioskErrorKind = "network" | "server" | "rate" | "notFound" | "unavailable" | "rejected";
@@ -122,6 +124,8 @@ export const kioskApi = {
     body: {
       requestId: string;
       serviceType: KioskServiceType;
+      /** Online-ordering page only; the kiosk sends no personal data. */
+      contact?: { name: string; phone: string; address?: string };
       items: { menuItemId: string; quantity: number; modifierIds: string[] }[];
     },
   ) => call<KioskOrderResult>(`${token}/order`, { method: "POST", body: JSON.stringify(body) }),

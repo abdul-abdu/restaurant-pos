@@ -26,15 +26,17 @@ test("the staff language choices cover the same UI messages and keep their named
   }
 });
 
-test("Italian covers every public, kiosk and regional setup message and preserves its values", () => {
+test("Italian and Uzbek cover every public, kiosk and regional setup message and preserve their values", () => {
   const read = (locale: string): Record<string, string> =>
     JSON.parse(readFileSync(new URL(`./i18n/dictionaries/${locale}.json`, import.meta.url), "utf8"));
   const english = read("en");
-  const italian = read("it");
-  assert.deepEqual(Object.keys(italian).sort(), Object.keys(english).sort());
-  for (const [key, source] of Object.entries(english)) {
-    assert.ok(italian[key].trim(), key);
-    assert.deepEqual(italian[key].match(/\{\w+\}/g)?.sort() ?? [], source.match(/\{\w+\}/g)?.sort() ?? [], key);
+  for (const locale of ["it", "uz"]) {
+    const translated = read(locale);
+    assert.deepEqual(Object.keys(translated).sort(), Object.keys(english).sort(), locale);
+    for (const [key, source] of Object.entries(english)) {
+      assert.ok(translated[key].trim(), locale + ": " + key);
+      assert.deepEqual(translated[key].match(/\{\w+\}/g)?.sort() ?? [], source.match(/\{\w+\}/g)?.sort() ?? [], locale + ": " + key);
+    }
   }
 });
 

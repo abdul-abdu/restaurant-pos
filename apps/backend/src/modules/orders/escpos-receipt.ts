@@ -272,9 +272,14 @@ export function buildReceiptEscPosJob({
 export interface EscposKotOrder {
   orderNumber: string;
   type: string;
+  /** 'ONLINE' orders (website / Telegram / kiosk) get a banner the cook cannot miss. */
+  channel?: string | null;
   createdAt: Date;
   table: { label: string } | null;
   customer: { name: string } | null;
+  /** Delivery orders: how to reach the guest and where to go. */
+  deliveryPhone?: string | null;
+  deliveryAddress?: string | null;
   /** Order-level note ("allergy: nuts"), printed above the items. */
   notes?: string | null;
   items: {
@@ -322,12 +327,33 @@ export function buildKotEscPosJob({
     );
   }
   w.rule();
+  if (order.channel === 'ONLINE') {
+    // Uzbek labels on purpose: the kitchen reads "DOSTAVKA" (delivery) and
+    // "OLIB KETISH" (takeaway) faster than the English order type below.
+    const how =
+      order.type === 'DELIVERY'
+        ? ' / DOSTAVKA'
+        : order.type === 'TAKEAWAY'
+          ? ' / OLIB KETISH'
+          : '';
+    // 'tall' (not 'big'): double width would wrap the banner on 80 mm paper.
+    w.text(`*** ONLINE${how} ***`, {
+      align: 'center',
+      bold: true,
+      size: 'tall',
+    });
+  }
   w.text(`#${order.orderNumber}`, { bold: true, size: 'big' });
   w.text(
     `${order.type.replace('_', ' ')}${order.table ? ` - Table ${order.table.label}` : ''}`,
     { bold: true, size: 'tall' },
   );
   if (order.customer) w.text(`Guest: ${order.customer.name}`);
+  if (order.deliveryPhone)
+    w.text(`Tel: ${order.deliveryPhone}`, { bold: true });
+  if (order.deliveryAddress) {
+    w.text(`Manzil: ${order.deliveryAddress}`, { bold: true });
+  }
   w.text(stamp(order.createdAt, { timeZone, locale }));
   if (order.notes) w.text(`ORDER NOTE: ${order.notes}`, { bold: true });
   w.rule('=');

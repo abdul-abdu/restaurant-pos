@@ -11,8 +11,21 @@ import { assertMenuItemsAvailable } from '../menu/item-availability';
 import { OrdersService } from '../orders/orders.service';
 import { PublicMenuService } from './public-menu.service';
 
-const SERVICE_LABEL = { DINE_IN: 'Dine-in', TAKEAWAY: 'Takeaway' } as const;
+const SERVICE_LABEL = {
+  DINE_IN: 'Dine-in',
+  TAKEAWAY: 'Takeaway',
+  DELIVERY: 'Delivery',
+} as const;
 const MAX_ORDER_ATTEMPTS = 3;
+
+// ONLINE_DELIVERY_ENABLED=true lets the public online-ordering page (same
+// kiosk token, see docs/nodcut-pilot) offer home delivery. Off by default: the
+// in-store kiosk and existing installs are unchanged.
+function onlineDeliveryEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+  return ['1', 'true', 'yes', 'on'].includes(
+    (env.ONLINE_DELIVERY_ENABLED ?? '').trim().toLowerCase(),
+  );
+}
 
 /**
  * Self-service kiosk, reached only through the branch's opaque kioskToken.
@@ -59,6 +72,10 @@ export class PublicKioskService {
       services: {
         dineIn: branch.kioskDineInEnabled,
         takeaway: branch.kioskTakeawayEnabled,
+        delivery: onlineDeliveryEnabled(),
+        // Online orders wait for a staff call-back unless the branch
+        // auto-confirms them; the page tells the guest which it is.
+        confirmByPhone: !branch.autoConfirmOrders,
       },
       // Empty categories are not worth a button on a touchscreen.
       categories: categories.filter((c) => c.items.length > 0),
@@ -69,9 +86,15 @@ export class PublicKioskService {
     const branch = await this.resolveBranch(kioskToken);
     if (
       (dto.serviceType === 'DINE_IN' && !branch.kioskDineInEnabled) ||
-      (dto.serviceType === 'TAKEAWAY' && !branch.kioskTakeawayEnabled)
+      (dto.serviceType === 'TAKEAWAY' && !branch.kioskTakeawayEnabled) ||
+      (dto.serviceType === 'DELIVERY' && !onlineDeliveryEnabled())
     ) {
       throw new BadRequestException('That service option is not available');
+    }
+    // The online page always sends a contact; the in-store kiosk never does.
+    const online = dto.contact != null;
+    if (dto.serviceType === 'DELIVERY' && !dto.contact?.address) {
+      throw new BadRequestException('A delivery address is required');
     }
 
     // Retry of a submit we already completed: hand back the same order.
@@ -84,22 +107,48 @@ export class PublicKioskService {
 
     for (let attempt = 1; ; attempt++) {
       try {
+        const items = dto.items.map((i) => ({
+          menuItemId: i.menuItemId,
+          quantity: i.quantity,
+          modifierIds: i.modifierIds,
+        }));
         const order = await this.ordersService.createOrder(
           branch.id,
           createdById,
-          {
-            type: 'KIOSK',
-            notes: `Kiosk · ${SERVICE_LABEL[dto.serviceType]}`,
-            items: dto.items.map((i) => ({
-              menuItemId: i.menuItemId,
-              quantity: i.quantity,
-              modifierIds: i.modifierIds,
-            })),
-          },
+          online && dto.contact
+            ? {
+                // Website / Telegram order: a real TAKEAWAY or DELIVERY order
+                // with the guest's name and phone, so the kitchen ticket and
+                // the dashboard show who to call.
+                type: dto.serviceType,
+                guestName: dto.contact.name,
+                notes: `Online · ${SERVICE_LABEL[dto.serviceType]} · Tel: ${dto.contact.phone}`,
+                ...(dto.serviceType === 'DELIVERY'
+                  ? {
+                      delivery: {
+                        address: dto.contact.address!,
+                        phone: dto.contact.phone,
+                        // No postcode system for the pilot; zones are not used.
+                        pincode: '-',
+                      },
+                    }
+                  : {}),
+                items,
+              }
+            : {
+                type: 'KIOSK',
+                notes: `Kiosk · ${SERVICE_LABEL[dto.serviceType]}`,
+                items,
+              },
           // ONLINE channel => category visibility + guest modifier limits
-          // are enforced. No requireAcceptance: a kiosk order goes straight
-          // to the KDS, payment is taken separately at the counter.
-          { channel: 'ONLINE', clientRequestId: dto.requestId },
+          // are enforced. A kiosk order goes straight to the KDS (payment is
+          // taken at the counter); an online order waits for staff to accept
+          // it (a phone call-back) unless the branch auto-confirms orders.
+          {
+            channel: 'ONLINE',
+            clientRequestId: dto.requestId,
+            requireAcceptance: online,
+          },
         );
         return this.present(order, branch.restaurant.currency);
       } catch (err) {
@@ -163,6 +212,7 @@ export class PublicKioskService {
   private present(
     order: {
       orderNumber: string;
+      acceptance?: string;
       subtotal: Prisma.Decimal;
       taxAmount: Prisma.Decimal;
       totalAmount: Prisma.Decimal;
@@ -190,6 +240,8 @@ export class PublicKioskService {
       totalAmount: order.totalAmount.toString(),
       // Kiosk orders are never paid by the kiosk itself.
       paid: false,
+      // Online orders: staff will phone before the kitchen starts.
+      pendingConfirmation: order.acceptance === 'PENDING',
     };
   }
 }

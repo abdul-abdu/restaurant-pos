@@ -49,7 +49,7 @@ export interface BranchSettings {
   kioskDineInEnabled: boolean;
   kioskTakeawayEnabled: boolean;
   printerPaperWidthMm: 58 | 80;
-  printerCodepage: "CP437" | "CP850" | "CP858" | "CP1252";
+  printerCodepage: "CP437" | "CP850" | "CP858" | "CP1252" | "CP866" | "CP1251";
   printerColumns: number | null;
   printerConnection: "USB" | "NETWORK";
   printerHost: string | null;

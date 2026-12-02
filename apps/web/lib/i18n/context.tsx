@@ -8,8 +8,9 @@ import es from "./dictionaries/es.json";
 import fr from "./dictionaries/fr.json";
 import it from "./dictionaries/it.json";
 import pt from "./dictionaries/pt.json";
+import uz from "./dictionaries/uz.json";
 
-const DICTIONARIES: Record<Locale, Record<string, string>> = { en, es, fr, it, pt };
+const DICTIONARIES: Record<Locale, Record<string, string>> = { en, es, fr, it, pt, uz };
 const STORAGE_KEY = "nodedr-locale";
 
 function detectBrowserLocale(): Locale {

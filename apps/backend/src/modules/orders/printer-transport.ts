@@ -2,6 +2,7 @@
 // machine running the backend, or a network printer over raw TCP.
 import { sendViaNetwork } from './escpos-network';
 import { PrinterNotFoundError, sendRaw } from './escpos-usb';
+import { resolvePrinterTarget } from './kitchen-print/kitchen-print.config';
 
 export interface BranchPrinterTarget {
   printerConnection: string;
@@ -10,9 +11,11 @@ export interface BranchPrinterTarget {
 }
 
 export async function sendToBranchPrinter(
-  branch: BranchPrinterTarget,
+  saved: BranchPrinterTarget,
   buffer: Buffer,
 ): Promise<void> {
+  // KITCHEN_PRINTER_HOST in the environment wins over the saved settings.
+  const branch = resolvePrinterTarget(saved);
   if (branch.printerConnection === 'NETWORK') {
     if (!branch.printerHost) {
       throw new PrinterNotFoundError(

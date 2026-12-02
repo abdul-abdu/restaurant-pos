@@ -66,6 +66,12 @@ services:
       VERIFACTU_PRODUCER_COUNTRY: "${VERIFACTU_PRODUCER_COUNTRY:-}"
       VERIFACTU_SYSTEM_ID: "${VERIFACTU_SYSTEM_ID:-}"
       SYNC_API_KEY: "${SYNC_API_KEY:-}"
+      # Kitchen ticket auto-print + online ordering (docs/nodcut-pilot/README.md).
+      KITCHEN_AUTO_PRINT: "${KITCHEN_AUTO_PRINT:-}"
+      KITCHEN_PRINTER_HOST: "${KITCHEN_PRINTER_HOST:-}"
+      KITCHEN_PRINTER_PORT: "${KITCHEN_PRINTER_PORT:-}"
+      KITCHEN_PRINT_RETRY_MINUTES: "${KITCHEN_PRINT_RETRY_MINUTES:-}"
+      ONLINE_DELIVERY_ENABLED: "${ONLINE_DELIVERY_ENABLED:-}"
       # In-app updates (Settings > Updates): the backend asks the `updater`
       # container below to pull the latest published images. Unset these two
       # and the Update button simply says this install can't update itself.

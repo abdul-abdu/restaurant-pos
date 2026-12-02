@@ -1,0 +1,15 @@
+# Copy to docker-compose.override.yml (next to docker-compose.yml) on the
+# restaurant's server to publish the app at https://order.<domain> through a
+# Cloudflare Tunnel. Compose loads the override automatically.
+#
+# Cloudflare dashboard: Networking > Tunnels > create tunnel > copy the token
+# into .env as CLOUDFLARE_TUNNEL_TOKEN. Route: order.<domain> -> http://web:3000
+# Only the web container is published; backend and postgres stay internal.
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?set CLOUDFLARE_TUNNEL_TOKEN in .env}
+    depends_on: [web]

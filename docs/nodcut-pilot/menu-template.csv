@@ -1,0 +1,16 @@
+name,category,price,description,station,is_veg
+Lag'mon,Birinchi taomlar,35000,Qo'lda cho'zilgan lag'mon,Oshxona,no
+Mastava,Birinchi taomlar,30000,,Oshxona,no
+Sho'rva,Birinchi taomlar,30000,,Oshxona,no
+Palov (porsiya),Ikkinchi taomlar,40000,,Oshxona,no
+Qovurma lag'mon,Ikkinchi taomlar,38000,,Oshxona,no
+Manti (4 dona),Ikkinchi taomlar,32000,,Oshxona,no
+Mol go'shti shashlik,Shashlik,25000,1 six,Shashlik,no
+Qo'y go'shti shashlik,Shashlik,25000,1 six,Shashlik,no
+Jigar shashlik,Shashlik,22000,1 six,Shashlik,no
+Achchiq-chuchuk,Salatlar,15000,,Oshxona,yes
+Olivye,Salatlar,20000,,Oshxona,no
+Non,Non,4000,,Oshxona,yes
+Choy (choynak),Ichimliklar,8000,Qora yoki ko'k,Bar,yes
+Coca-Cola 0.5,Ichimliklar,9000,,Bar,yes
+Mineral suv 0.5,Ichimliklar,6000,,Bar,yes

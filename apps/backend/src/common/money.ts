@@ -34,7 +34,15 @@ export function moneyFormatter(currency: string, locale = 'en') {
   return new Intl.NumberFormat(
     locale,
     valid
-      ? { style: 'currency', currency, maximumFractionDigits: 2 }
+      ? currency.toUpperCase() === 'UZS'
+        ? // Uzbek som is priced in whole sum (tiyin are not used).
+          {
+            style: 'currency',
+            currency,
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+          }
+        : { style: 'currency', currency, maximumFractionDigits: 2 }
       : { minimumFractionDigits: 2, maximumFractionDigits: 2 },
   );
 }

@@ -198,6 +198,8 @@ export function PrinterDiagnosticsCard() {
                 <option value="CP850">{t("CP850 — Western Europe")}</option>
                 <option value="CP437">{t("CP437 — US / legacy")}</option>
                 <option value="CP1252">{t("WPC1252 — Windows Latin")}</option>
+                <option value="CP866">{t("CP866 — Cyrillic (Russian / Uzbek)")}</option>
+                <option value="CP1251">{t("WPC1251 — Cyrillic (Windows)")}</option>
               </select>
             </div>
             <div className="flex flex-col gap-1.5">

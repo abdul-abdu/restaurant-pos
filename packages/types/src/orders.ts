@@ -137,22 +137,48 @@ export type PublicOrderDto = z.infer<typeof publicOrderSchema>;
 // one for every retry of the same basket, so a dropped connection can never
 // turn into a second order. Free-text kitchen notes are deliberately not
 // accepted on this unauthenticated surface.
-export const kioskServiceTypeSchema = z.enum(["DINE_IN", "TAKEAWAY"]);
+// DELIVERY exists for the public online-ordering page (website / Telegram),
+// which uses the same kiosk token and endpoint; the in-store kiosk never
+// offers it.
+export const kioskServiceTypeSchema = z.enum(["DINE_IN", "TAKEAWAY", "DELIVERY"]);
 export type KioskServiceType = z.infer<typeof kioskServiceTypeSchema>;
-export const kioskOrderSchema = z.object({
-  requestId: z.string().uuid(),
-  serviceType: kioskServiceTypeSchema,
-  items: z
-    .array(
-      z.object({
-        menuItemId: z.string().min(1).max(64),
-        quantity: z.number().int().positive().max(20),
-        modifierIds: z.array(z.string().max(64)).max(30).default([]),
-      }),
-    )
-    .min(1)
-    .max(50),
+// Who placed an online order and how to reach them. Sent only by the online
+// page: the kiosk collects no personal data. A phone number is required so
+// staff can call back to confirm (the anti-abuse gate for the pilot).
+export const kioskContactSchema = z.object({
+  name: z.string().trim().min(1).max(60),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\+?[0-9][0-9 ()-]{6,19}$/, "Enter a valid phone number"),
+  address: z.string().trim().min(5).max(300).optional(),
 });
+export type KioskContactDto = z.infer<typeof kioskContactSchema>;
+export const kioskOrderSchema = z
+  .object({
+    requestId: z.string().uuid(),
+    serviceType: kioskServiceTypeSchema,
+    contact: kioskContactSchema.optional(),
+    items: z
+      .array(
+        z.object({
+          menuItemId: z.string().min(1).max(64),
+          quantity: z.number().int().positive().max(20),
+          modifierIds: z.array(z.string().max(64)).max(30).default([]),
+        }),
+      )
+      .min(1)
+      .max(50),
+  })
+  .superRefine((o, ctx) => {
+    if (o.serviceType === "DELIVERY" && !o.contact?.address) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["contact", "address"],
+        message: "A delivery address is required",
+      });
+    }
+  });
 export type KioskOrderDto = z.infer<typeof kioskOrderSchema>;
 
 // What a cashier may enter against a bill. Shared by the bill preview and

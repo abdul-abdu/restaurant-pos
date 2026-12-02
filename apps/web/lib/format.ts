@@ -8,10 +8,12 @@ export function formatCurrency(
   // While settings load, never label a payment with another restaurant's currency.
   if (!currency || !/^[a-z]{3}$/i.test(currency)) return "—";
   const amount = typeof value === "string" ? Number(value) : value;
+  // Uzbek som is priced in whole sum (tiyin are not used), so 35 000 not 35 000,00.
+  const whole = currency.toUpperCase() === "UZS";
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency,
-    maximumFractionDigits: 2,
+    ...(whole ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : { maximumFractionDigits: 2 }),
   }).format(amount);
 }
 

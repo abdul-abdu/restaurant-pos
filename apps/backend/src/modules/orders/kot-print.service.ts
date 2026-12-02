@@ -1,5 +1,6 @@
 import {
   ConflictException,
+  Inject,
   Injectable,
   NotFoundException,
   ServiceUnavailableException,
@@ -7,9 +8,12 @@ import {
 import { PrismaService } from '../../prisma/prisma.service';
 import { RealtimeGateway } from '../../realtime/realtime.gateway';
 import { storedTimeZone } from '../../common/time';
-import { buildKotEscPosJob, resolveProfile } from './escpos-receipt';
+import { resolveProfile } from './escpos-receipt';
 import { PrinterNotFoundError } from './escpos-usb';
-import { sendToBranchPrinter } from './printer-transport';
+import {
+  KITCHEN_PRINTER,
+  type KitchenPrinterPort,
+} from './kitchen-print/kitchen-printer.port';
 
 export interface KotPrintResult {
   ok: true;
@@ -32,6 +36,7 @@ export class KotPrintService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly realtime: RealtimeGateway,
+    @Inject(KITCHEN_PRINTER) private readonly printer: KitchenPrinterPort,
   ) {}
 
   private load(branchId: string, where: { id?: string; orderId?: string }) {
@@ -118,7 +123,7 @@ export class KotPrintService {
 
       const branch = kot.order.branch;
       const copy = reprint ? kot.printedCount : 0; // REPRINT #n on paper
-      const job = buildKotEscPosJob({
+      const job = this.printer.render({
         branchName: branch.name,
         timeZone: storedTimeZone(branch.restaurant.timezone),
         profile: resolveProfile({
@@ -134,6 +139,9 @@ export class KotPrintService {
         order: {
           orderNumber: kot.order.orderNumber,
           type: kot.order.type,
+          channel: kot.order.channel,
+          deliveryPhone: kot.order.deliveryPhone,
+          deliveryAddress: kot.order.deliveryAddress,
           createdAt: kot.order.createdAt,
           table: kot.order.table
             ? {
@@ -161,9 +169,9 @@ export class KotPrintService {
         if (toDevice) {
           // The phone/tablet prints it (Bluetooth or system print), so the
           // server only hands over the bytes and records the ticket as printed.
-          result.escpos?.push(job.buffer.toString('base64'));
+          result.escpos?.push(job.bytes.toString('base64'));
         } else {
-          await sendToBranchPrinter(branch, job.buffer);
+          await this.printer.deliver(branch, job.bytes);
         }
       } catch (err) {
         const message = err instanceof Error ? err.message : 'Printing failed';

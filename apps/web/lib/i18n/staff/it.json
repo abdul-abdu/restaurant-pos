@@ -3093,6 +3093,8 @@
   "Voucher details": "Dettagli del buono",
   "Voucher {no} posted, but the quality result was not saved. Record it from the reports page.": "Buono {no} registrato. L’esito del controllo qualità non è stato salvato. Registralo dalla pagina dei report.",
   "WPC1252 — Windows Latin": "WPC1252 — Windows latino",
+  "CP866 — Cyrillic (Russian / Uzbek)": "CP866 — Cirillico (russo / uzbeko)",
+  "WPC1251 — Cyrillic (Windows)": "WPC1251 — Cirillico (Windows)",
   "Waiter": "Cameriere",
   "Waiting for customer": "In attesa del cliente",
   "Waiting for first paid order": "In attesa del primo ordine pagato",

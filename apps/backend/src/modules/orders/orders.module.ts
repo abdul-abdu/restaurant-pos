@@ -8,6 +8,9 @@ import { InventoryModule } from '../inventory/inventory.module';
 import { MarketingModule } from '../marketing/marketing.module';
 import { ReferralsModule } from '../referrals/referrals.module';
 import { VerifactuModule } from '../verifactu/verifactu.module';
+import { EscposKitchenPrinterAdapter } from './kitchen-print/escpos-kitchen-printer.adapter';
+import { KitchenAutoPrintService } from './kitchen-print/kitchen-auto-print.service';
+import { KITCHEN_PRINTER } from './kitchen-print/kitchen-printer.port';
 import { KotPrintService } from './kot-print.service';
 import { OrdersController } from './orders.controller';
 import { OrdersDuesService } from './orders-dues.service';
@@ -30,9 +33,11 @@ import { ScheduledOrdersService } from './scheduled-orders.service';
     OrdersService,
     OrdersDuesService,
     KotPrintService,
+    { provide: KITCHEN_PRINTER, useClass: EscposKitchenPrinterAdapter },
+    KitchenAutoPrintService,
     ScheduledOrdersService,
     BranchAccessService,
   ],
-  exports: [OrdersService, KotPrintService],
+  exports: [OrdersService, KotPrintService, KitchenAutoPrintService],
 })
 export class OrdersModule {}

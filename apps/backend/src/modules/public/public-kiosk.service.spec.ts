@@ -1,5 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call -- supertest bodies and jest mock calls are untyped by design */
-import { ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PublicKioskService } from './public-kiosk.service';
 
@@ -110,6 +114,56 @@ describe('PublicKioskService', () => {
       expect(options).toEqual({
         channel: 'ONLINE',
         clientRequestId: REQUEST_ID,
+        requireAcceptance: false,
+      });
+    });
+
+    it('turns an online takeaway (with contact) into a TAKEAWAY order that waits for staff', async () => {
+      const { service, ordersService } = build();
+      await service.createOrder(
+        TOKEN,
+        dto({ contact: { name: 'Aziz', phone: '+998 90 123 45 67' } }),
+      );
+      const [, , order, options] = ordersService.createOrder.mock.calls[0];
+      expect(order).toMatchObject({
+        type: 'TAKEAWAY',
+        guestName: 'Aziz',
+        notes: 'Online · Takeaway · Tel: +998 90 123 45 67',
+      });
+      expect(order.delivery).toBeUndefined();
+      expect(options).toMatchObject({
+        channel: 'ONLINE',
+        requireAcceptance: true,
+      });
+    });
+
+    it('creates a DELIVERY order with the address only when delivery is switched on', async () => {
+      const { service, ordersService } = build();
+      const delivery = dto({
+        serviceType: 'DELIVERY',
+        contact: {
+          name: 'Aziz',
+          phone: '+998901234567',
+          address: 'Chilonzor 5, uy 12',
+        },
+      });
+      const saved = process.env.ONLINE_DELIVERY_ENABLED;
+      delete process.env.ONLINE_DELIVERY_ENABLED;
+      await expect(service.createOrder(TOKEN, delivery)).rejects.toBeInstanceOf(
+        BadRequestException,
+      );
+      process.env.ONLINE_DELIVERY_ENABLED = 'true';
+      try {
+        await service.createOrder(TOKEN, delivery);
+      } finally {
+        if (saved === undefined) delete process.env.ONLINE_DELIVERY_ENABLED;
+        else process.env.ONLINE_DELIVERY_ENABLED = saved;
+      }
+      const [, , order] = ordersService.createOrder.mock.calls[0];
+      expect(order).toMatchObject({
+        type: 'DELIVERY',
+        guestName: 'Aziz',
+        delivery: { address: 'Chilonzor 5, uy 12', phone: '+998901234567' },
       });
     });
 
@@ -125,6 +179,7 @@ describe('PublicKioskService', () => {
         taxAmount: '1',
         totalAmount: '11',
         paid: false,
+        pendingConfirmation: false,
       });
     });
 

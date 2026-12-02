@@ -1,4 +1,5 @@
 import {
+  Optional,
   BadRequestException,
   ConflictException,
   ForbiddenException,
@@ -29,6 +30,7 @@ import { InventoryService } from '../inventory/inventory.service';
 import { MarketingService } from '../marketing/marketing.service';
 import { WebhooksService } from '../webhooks/webhooks.service';
 import { resolveProfile } from './escpos/encoder';
+import { KitchenAutoPrintService } from './kitchen-print/kitchen-auto-print.service';
 import { PrismaService } from '../../prisma/prisma.service';
 import { assertMenuItemsAvailable } from '../menu/item-availability';
 import { assertSaleCurrency, moneyFormatter } from '../../common/money';
@@ -81,6 +83,8 @@ export class OrdersService {
     private readonly webhooks: WebhooksService,
     private readonly verifactu: VerifactuService,
     private readonly referrals: ReferralsService,
+    // Optional so unit tests that build the service by hand need not wire it.
+    @Optional() private readonly kitchenAutoPrint?: KitchenAutoPrintService,
   ) {}
 
   async listOpen(branchId: string, tableId?: string) {
@@ -3264,6 +3268,10 @@ export class OrdersService {
         stationId,
       });
     }
+    // Auto-print runs outside this transaction (it only looks at committed
+    // tickets, half a second from now), so a printer that is off can never
+    // fail or slow down the order.
+    this.kitchenAutoPrint?.kick();
     return true;
   }
 
