@@ -17,7 +17,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
-  themeColor: "#6D4AFF",
+  themeColor: "#D7261E",
 };
 
 export default function OnlineOrderLayout({ children }: { children: ReactNode }) {

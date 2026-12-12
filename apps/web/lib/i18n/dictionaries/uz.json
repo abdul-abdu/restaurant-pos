@@ -374,7 +374,7 @@
   "You can rate once your order is complete and paid": "Buyurtmangiz yakunlanib, toʻlangandan soʻng baholashingiz mumkin",
   "Thank you, this order was already rated": "Rahmat, bu buyurtma allaqachon baholangan",
   "signup.closedTitle": "Roʻyxatdan oʻtish yopilgan",
-  "signup.closedBody": "Ushbu OrderRestro oʻrnatmasi allaqachon sozlangan. Iltimos, tizimga kiring yoki kirish huquqi uchun restoran administratoriga murojaat qiling.",
+  "signup.closedBody": "Ushbu Impire POS oʻrnatmasi allaqachon sozlangan. Iltimos, tizimga kiring yoki kirish huquqi uchun restoran administratoriga murojaat qiling.",
   "signup.statusError": "Hozir serverga ulanib boʻlmayapti, shuning uchun roʻyxatdan oʻtish imkonsiz. Aloqani tekshiring va qayta urinib koʻring.",
   "signup.retry": "Qayta urinish",
   "signup.setupToken": "Sozlash tokeni",

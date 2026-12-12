@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OrderRestro",
+  title: "Impire POS",
   description: "Offline-first restaurant management system",
   manifest: "/manifest.json",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#6D4AFF",
+  themeColor: "#D7261E",
   // Lets the bottom nav / sheets sit inside the notch + home-indicator safe areas.
   viewportFit: "cover",
 };

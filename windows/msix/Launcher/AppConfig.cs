@@ -138,7 +138,7 @@ internal sealed class AppConfig
             using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(6) };
             using var response = await client.GetAsync($"{serverUrl}/api/health", ct);
             if (response.IsSuccessStatusCode) return (true, "Connected.");
-            return (false, $"Reached that address, but it didn't respond like an OrderRestro server (HTTP {(int)response.StatusCode}).");
+            return (false, $"Reached that address, but it didn't respond like an Impire POS server (HTTP {(int)response.StatusCode}).");
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {

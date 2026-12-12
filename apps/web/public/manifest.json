@@ -1,16 +1,23 @@
 {
-  "name": "OrderRestro",
-  "short_name": "OrderRestro",
-  "description": "Offline-first restaurant management system — POS, tables, kitchen display, menu, inventory.",
+  "name": "Impire POS",
+  "short_name": "Impire POS",
+  "description": "Islomxon Impire restaurant system: POS, tables, kitchen display, menu, inventory. Based on Nodedr OrderRestro.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "orientation": "any",
-  "background_color": "#0f0f11",
-  "theme_color": "#6D4AFF",
+  "background_color": "#231815",
+  "theme_color": "#D7261E",
   "lang": "en",
-  "categories": ["business", "food", "productivity"],
+  "categories": [
+    "business",
+    "food",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",

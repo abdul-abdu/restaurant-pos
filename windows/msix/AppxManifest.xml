@@ -19,8 +19,8 @@
     ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>Nodedr OrderRestro</DisplayName>
-    <PublisherDisplayName>NODEDR INFOTECH LIMITED</PublisherDisplayName>
+    <DisplayName>Impire POS</DisplayName>
+    <PublisherDisplayName>Islomxon Impire</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
@@ -39,8 +39,8 @@
   <Applications>
     <Application Id="OrderRestro" Executable="OrderRestro.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="Nodedr OrderRestro"
-        Description="Offline-first restaurant POS, tables, kitchen display, and menu management."
+        DisplayName="Impire POS"
+        Description="Islomxon Impire restaurant system: POS, tables, kitchen display, menu. Based on Nodedr OrderRestro."
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png">
@@ -50,7 +50,7 @@
             <uap:ShowOn Tile="wide310x150Logo" />
           </uap:ShowNameOnTiles>
         </uap:DefaultTile>
-        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#0F0F11" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#231815" />
       </uap:VisualElements>
     </Application>
   </Applications>

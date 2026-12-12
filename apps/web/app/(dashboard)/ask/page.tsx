@@ -853,7 +853,7 @@ export default function AskAssistantPage() {
                   src="/ai-mascot.png"
                   width={80}
                   height={53}
-                  alt={translate("OrderRestro Chef Robot")}
+                  alt={translate("Impire POS Chef Robot")}
                   className="w-full h-full object-contain pixelated"
                 />
               </div>
@@ -983,12 +983,12 @@ export default function AskAssistantPage() {
                             src="/ai-mascot.png"
                             width={32}
                             height={21}
-                            alt={translate("OrderRestro Assistant")}
+                            alt={translate("Impire POS Assistant")}
                             className="h-8 w-8 object-contain pixelated shrink-0"
                           />
                           <div className="flex flex-col">
                             <span className="text-sm font-bold text-foreground leading-tight">
-                              {translate("OrderRestro Assistant")}
+                              {translate("Impire POS Assistant")}
                             </span>
                             <span className="text-[11px] text-muted-foreground">
                               {translate("Kitchen & Operations Copilot")}
@@ -1071,7 +1071,7 @@ export default function AskAssistantPage() {
                                       {part.actionTitle || translate("Run {command}?", { command: (part.command) ?? "" })}
                                     </ItemTitle>
                                     <ItemDescription className="text-xs">
-                                      {part.actionDescription || translate("Pushes actions to OrderRestro kitchen & menu records.")}
+                                      {part.actionDescription || translate("Pushes actions to Impire POS kitchen & menu records.")}
                                     </ItemDescription>
                                   </ItemContent>
                                   <ItemActions>

@@ -62,8 +62,8 @@
   --card-foreground: #18181B;
   --popover: #FFFFFF;
   --popover-foreground: #18181B;
-  --primary: #6D4AFF;
-  --primary-hover: #5B3BE8;
+  --primary: #D7261E;
+  --primary-hover: #B81F18;
   --primary-foreground: #FFFFFF;
   --secondary: #F1F1EF;
   --secondary-foreground: #18181B;
@@ -79,7 +79,7 @@
   --border: #E4E4E7;
   --input: #D4D4D8;
   --ring: #3C82F6;
-  --chart-1: #6D4AFF;
+  --chart-1: #D7261E;
   --chart-2: #18845B;
   --chart-3: #A65C00;
   --chart-4: #2863B8;
@@ -87,7 +87,7 @@
   --radius: 0.75rem;
   --sidebar: #FFFFFF;
   --sidebar-foreground: #18181B;
-  --sidebar-primary: #6D4AFF;
+  --sidebar-primary: #D7261E;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #F0EBFF;
   --sidebar-accent-foreground: #4C2EC7;
@@ -102,9 +102,9 @@
   --card-foreground: #F4F4F5;
   --popover: #19191E;
   --popover-foreground: #F4F4F5;
-  --primary: #A18AFF;
-  --primary-hover: #B5A5FF;
-  --primary-foreground: #17102E;
+  --primary: #FF6B5E;
+  --primary-hover: #FF8A80;
+  --primary-foreground: #2A0A07;
   --secondary: #222228;
   --secondary-foreground: #F4F4F5;
   --muted: #222228;
@@ -119,15 +119,15 @@
   --border: #34343C;
   --input: #45454F;
   --ring: #80B4FF;
-  --chart-1: #A18AFF;
+  --chart-1: #FF6B5E;
   --chart-2: #5BC69A;
   --chart-3: #F2BA62;
   --chart-4: #80B4FF;
   --chart-5: #A1A1AA;
   --sidebar: #19191E;
   --sidebar-foreground: #F4F4F5;
-  --sidebar-primary: #A18AFF;
-  --sidebar-primary-foreground: #17102E;
+  --sidebar-primary: #FF6B5E;
+  --sidebar-primary-foreground: #2A0A07;
   --sidebar-accent: #30284B;
   --sidebar-accent-foreground: #D6CBFF;
   --sidebar-border: #34343C;
@@ -146,7 +146,7 @@
   --card-foreground: #18181B;
   --popover: #FFFFFF;
   --popover-foreground: #18181B;
-  --primary: #6D4AFF;
+  --primary: #D7261E;
   --primary-foreground: #FFFFFF;
   --secondary: #F1F1EF;
   --secondary-foreground: #18181B;
@@ -165,7 +165,7 @@
      bundled web font is unavailable (offline start-up, blocked fonts CDN). */
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --primary-hover: #5B3BE8;
+  --primary-hover: #B81F18;
   --info: #2863B8;
 }
 

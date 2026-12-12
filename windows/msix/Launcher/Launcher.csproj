@@ -55,7 +55,7 @@
     <SelfContained>true</SelfContained>
 
     <Version>1.0.22.0</Version>
-    <Product>Nodedr OrderRestro</Product>
+    <Product>Impire POS</Product>
     <Company>Nodedr Infotech Private Limited</Company>
     <Copyright>Copyright © Nodedr Infotech Private Limited</Copyright>
   </PropertyGroup>

@@ -271,7 +271,7 @@ internal sealed class ServerSupervisor : IDisposable
             return;
         }
         throw new AppFilesException(
-            $"{failed.Count} of OrderRestro's program files are missing or damaged and could not be restored " +
+            $"{failed.Count} of Impire POS's program files are missing or damaged and could not be restored " +
             $"(for example {string.Join(", ", failed.Take(3))}).\n\n" +
             "This is usually antivirus software blocking or removing files, or a very long Windows user name " +
             $"(longest file path here: {LongestPathHint()}). Your restaurant data has not been touched.\n\n" +
@@ -408,7 +408,7 @@ internal sealed class ServerSupervisor : IDisposable
         if (problems.Count == 0) { LogStartup("web check: OK after repair"); return; }
         LogStartup($"web check still FAILED after repair: {string.Join(" | ", problems.Take(5))}");
         throw new AppFilesException(
-            "OrderRestro's web app starts but cannot show its pages:\n" +
+            "Impire POS's web app starts but cannot show its pages:\n" +
             string.Join("\n", problems.Take(5)) +
             $"\n\n{LogTail(Path.Combine(ServerPaths.ServerLogDir, "web.log"), 12)}\n\n" +
             $"Your restaurant data has not been touched. Details: {Path.Combine(ServerPaths.ServerLogDir, "startup.log")}");
@@ -628,7 +628,7 @@ internal sealed class ServerSupervisor : IDisposable
             $"This update includes a newer PostgreSQL version (major {bundledMajor}) than the one your existing " +
             $"database was created with (major {dataDirMajor}).\n\n" +
             "Your restaurant data has NOT been touched or deleted. Automatic upgrades between major PostgreSQL " +
-            "versions aren't supported yet — please contact support, or reinstall the previous OrderRestro " +
+            "versions aren't supported yet — please contact support, or reinstall the previous Impire POS " +
             "version to keep using your existing data until an upgrade path is available.");
     }
 
@@ -723,7 +723,7 @@ internal sealed class ServerSupervisor : IDisposable
                 $"Port {ServerPaths.PostgresPort} is already in use by another program on this PC.",
             _ when tail.Contains("Permission denied", StringComparison.OrdinalIgnoreCase)
                 || tail.Contains("Access is denied", StringComparison.OrdinalIgnoreCase) =>
-                "OrderRestro doesn't have permission to access its local database files.",
+                "Impire POS doesn't have permission to access its local database files.",
             _ when tail.Contains("database files are incompatible", StringComparison.OrdinalIgnoreCase) =>
                 "The local database files are incompatible with this PostgreSQL version.",
             _ when tail.Length == 0 =>
@@ -911,7 +911,7 @@ internal sealed class ServerSupervisor : IDisposable
             // the failure reads as actionable instead of a bare Win32
             // "being used by another process" with no context.
             throw new InvalidOperationException(
-                $"Could not open {logPath} — it's in use by another process. If OrderRestro is " +
+                $"Could not open {logPath} — it's in use by another process. If Impire POS is " +
                 "already running, check the system tray (it minimizes there instead of exiting) " +
                 $"before reopening it.\n\n({ex.Message})", ex);
         }
