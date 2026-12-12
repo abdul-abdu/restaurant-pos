@@ -1,10 +1,9 @@
 "use client";
 
-import { ArrowRight, Github } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { downloadHref } from "@/lib/downloads";
 import { PosMockup } from "@/components/marketing/pos-mockup";
 
 const words = ["Restaurant", "software", "you", "actually", "own."];
@@ -64,15 +63,6 @@ export function Hero() {
           <Button size="lg" className="h-11 px-6 text-[15px]" nativeButton={false} render={<Link href="/signup" />}>
             Get started free
             <ArrowRight className="size-4" data-icon="inline-end" />
-          </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            className="h-11 px-6 text-[15px]"
-            nativeButton={false} render={<a href={downloadHref("github")} />}
-          >
-            <Github className="size-4" data-icon="inline-start" />
-            View on GitHub
           </Button>
         </motion.div>
       </div>

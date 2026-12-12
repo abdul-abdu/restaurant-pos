@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
-import { downloadHref } from "@/lib/downloads";
 
 const columns = [
   {
@@ -8,13 +7,11 @@ const columns = [
     links: [
       { href: "#features", label: "Features" },
       { href: "#security", label: "Security" },
-      { href: "#get-started", label: "Get started" },
     ],
   },
   {
     title: "Resources",
     links: [
-      { href: downloadHref("github"), label: "GitHub" },
       { href: "/docs/api", label: "API & MCP" },
       { href: "/docs/accessibility", label: "Accessibility statement" },
       { href: "/docs/compliance-india", label: "India compliance notes" },

@@ -127,14 +127,7 @@ export default function ComplianceIndiaPage() {
       <DocSection heading="Questions">
         <p>
           For questions about this software&rsquo;s architecture or
-          security posture, open an issue on{" "}
-          <a
-            href="https://github.com/Raktim94/nodedr-restaurant-pos/issues"
-            className="text-primary underline underline-offset-4"
-          >
-            GitHub
-          </a>
-          . For questions about your own restaurant&rsquo;s legal
+          security posture, contact your system administrator. For questions about your own restaurant&rsquo;s legal
           obligations as a Data Fiduciary or GST-registered business, please
           consult a qualified lawyer or chartered accountant — this page
           cannot answer those for your specific situation.
