@@ -1,0 +1,84 @@
+name,category,price,description,station,is_veg
+Shaurma (mol go‘shtli) 30 ming,Shaurma va chikken,30000,"Mol go‘shti, pomidor, bodring va maxsus sous",Oshxona,no
+Shaurma (mol go‘shtli) 35 ming,Shaurma va chikken,35000,"Mol go‘shti, pomidor, bodring va maxsus sous",Oshxona,no
+Shaurma (mol go‘shtli) 40 ming,Shaurma va chikken,40000,"Mol go‘shti, pomidor, bodring va maxsus sous",Oshxona,no
+Shaurma (mol go‘shtli) 45 ming,Shaurma va chikken,45000,"Mol go‘shti, pomidor, bodring va maxsus sous",Oshxona,no
+Shaurma (mol go‘shtli) 50 ming,Shaurma va chikken,50000,"Mol go‘shti, pomidor, bodring va maxsus sous",Oshxona,no
+Tovuqli Shaurma Set,Shaurma va chikken,45000,"Tovuqli shaurma, kartoshka fri, Coca-Cola",Oshxona,no
+Mol go‘shtli Shaurma Set,Shaurma va chikken,50000,"Shaurma, KFC fri, 2 xil sous, Coca-Cola",Oshxona,no
+Tovuqli Shaurma 25 ming,Shaurma va chikken,25000,"Grilda pishgan tovuq, sabzavot va firma sousi",Oshxona,no
+Tovuqli Shaurma 30 ming,Shaurma va chikken,30000,"Grilda pishgan tovuq, sabzavot va firma sousi",Oshxona,no
+Tovuqli Shaurma 35 ming,Shaurma va chikken,35000,"Grilda pishgan tovuq, sabzavot va firma sousi",Oshxona,no
+Tovuqli Shaurma 40 ming,Shaurma va chikken,40000,"Grilda pishgan tovuq, sabzavot va firma sousi",Oshxona,no
+Mol go‘shtli Shaurma Set (2x),Shaurma va chikken,90000,"2 shaurma, 2 fri, 2 Coca-Cola, souslar",Oshxona,no
+Kartoshka Fri Kichik,Shaurma va chikken,10000,Qarsildoq kartoshka,Oshxona,no
+Kartoshka Fri O‘rta,Shaurma va chikken,15000,Qarsildoq kartoshka,Oshxona,no
+Kartoshka Fri Katta,Shaurma va chikken,20000,Qarsildoq kartoshka,Oshxona,no
+Tovuqli Chikken 20 ming,Shaurma va chikken,20000,Ziravorli qarsildoq tovuq,Oshxona,no
+Tovuqli Chikken 25 ming,Shaurma va chikken,25000,Ziravorli qarsildoq tovuq,Oshxona,no
+Tovuqli Chikken 30 ming,Shaurma va chikken,30000,Ziravorli qarsildoq tovuq,Oshxona,no
+Tovuqli Chikken 40 ming,Shaurma va chikken,40000,Ziravorli qarsildoq tovuq,Oshxona,no
+Tovuqli Chikken 1 kg,Shaurma va chikken,80000,Ziravorli qarsildoq tovuq,Oshxona,no
+Tovuqli Chikken Set,Shaurma va chikken,30000,"Chikken, fri, 2 xil sous, Coca-Cola",Oshxona,no
+Lavash (mol go‘shtli) 30 ming,Lavash,30000,"Mol go‘shti, pomidor, bodring, chips va sous",Oshxona,no
+Lavash (mol go‘shtli) 35 ming,Lavash,35000,"Mol go‘shti, pomidor, bodring, chips va sous",Oshxona,no
+Lavash (mol go‘shtli) 40 ming,Lavash,40000,"Mol go‘shti, pomidor, bodring, chips va sous",Oshxona,no
+Lavash (mol go‘shtli) 45 ming,Lavash,45000,"Mol go‘shti, pomidor, bodring, chips va sous",Oshxona,no
+Lavash (mol go‘shtli) 50 ming,Lavash,50000,"Mol go‘shti, pomidor, bodring, chips va sous",Oshxona,no
+Tovuqli Lavash Set,Lavash,45000,"Tovuqli lavash, fri, Coca-Cola",Oshxona,no
+Mol go‘shtli Lavash Set,Lavash,50000,"Lavash, fri, 2 xil sous, Coca-Cola",Oshxona,no
+Mol go‘shtli Lavash Set (2x),Lavash,90000,"2 lavash, 2 fri, 2 Coca-Cola, souslar",Oshxona,no
+Tovuq Lavash 25 ming,Lavash,25000,"Tovuq go‘shti, sabzavot va sous",Oshxona,no
+Tovuq Lavash 30 ming,Lavash,30000,"Tovuq go‘shti, sabzavot va sous",Oshxona,no
+Tovuq Lavash 35 ming,Lavash,35000,"Tovuq go‘shti, sabzavot va sous",Oshxona,no
+Tovuq Lavash 40 ming,Lavash,40000,"Tovuq go‘shti, sabzavot va sous",Oshxona,no
+Lavash Sirli 33 ming,Lavash,33000,Mol go‘shti va eritilgan pishloq,Oshxona,no
+Lavash Sirli 38 ming,Lavash,38000,Mol go‘shti va eritilgan pishloq,Oshxona,no
+Lavash Sirli 43 ming,Lavash,43000,Mol go‘shti va eritilgan pishloq,Oshxona,no
+Lavash Sirli 48 ming,Lavash,48000,Mol go‘shti va eritilgan pishloq,Oshxona,no
+Lavash Sirli 53 ming,Lavash,53000,Mol go‘shti va eritilgan pishloq,Oshxona,no
+Tandir Lavash 35 ming,Lavash,35000,Tandirda qizartirib pishirilgan,Oshxona,no
+Tandir Lavash 40 ming,Lavash,40000,Tandirda qizartirib pishirilgan,Oshxona,no
+Tandir Lavash 50 ming,Lavash,50000,Tandirda qizartirib pishirilgan,Oshxona,no
+Qazilik Lavash 40 ming,Lavash,40000,Qazi va mol go‘shti,Oshxona,no
+Qazilik Lavash 50 ming,Lavash,50000,Qazi va mol go‘shti,Oshxona,no
+Qazilik Lavash 60 ming,Lavash,60000,Qazi va mol go‘shti,Oshxona,no
+Tandir Lavash Sirli 38 ming,Lavash,38000,"Tandirda, ko‘p pishloqli",Oshxona,no
+Tandir Lavash Sirli 45 ming,Lavash,45000,"Tandirda, ko‘p pishloqli",Oshxona,no
+Tandir Lavash Sirli 55 ming,Lavash,55000,"Tandirda, ko‘p pishloqli",Oshxona,no
+Peperoni Pizza 30 cm,Pizza,65000,"Mozzarella, peperoni, tomat sousi",Oshxona,no
+Peperoni Pizza 40 cm,Pizza,85000,"Mozzarella, peperoni, tomat sousi",Oshxona,no
+Peperoni Pizza 45 cm,Pizza,110000,"Mozzarella, peperoni, tomat sousi",Oshxona,no
+Assorti Pizza 30 cm,Pizza,75000,"Mol go‘shti, kolbasa, qo‘ziqorin, zaytun, qalampir, pishloq",Oshxona,no
+Assorti Pizza 40 cm,Pizza,95000,"Mol go‘shti, kolbasa, qo‘ziqorin, zaytun, qalampir, pishloq",Oshxona,no
+Assorti Pizza 45 cm,Pizza,120000,"Mol go‘shti, kolbasa, qo‘ziqorin, zaytun, qalampir, pishloq",Oshxona,no
+Go‘shtli Qazili Pizza 30 cm,Pizza,85000,"Qazi, mol go‘shti, mozzarella",Oshxona,no
+Go‘shtli Qazili Pizza 40 cm,Pizza,100000,"Qazi, mol go‘shti, mozzarella",Oshxona,no
+Go‘shtli Qazili Pizza 45 cm,Pizza,150000,"Qazi, mol go‘shti, mozzarella",Oshxona,no
+3 ta katta pizza (40 cm),Pizza,199000,"Assorti, Margarita va Peperoni",Oshxona,no
+Xod-Dog Set,Xod-Dog,35000,"Xod-dog, kartoshka fri, Coca-Cola",Oshxona,no
+Xod-Dog Set (2x),Xod-Dog,70000,"2 ta xod-dog, 2 ta fri, 2 ta Coca-Cola",Oshxona,no
+Xod-Dog salatli,Xod-Dog,18000,"Sosiska, salat, ketchup va mayonez",Oshxona,no
+Super Xod-Dog 20 ming,Xod-Dog,20000,Rasm tanlangan narxga qarab almashadi,Oshxona,no
+Super Xod-Dog 25 ming,Xod-Dog,25000,Rasm tanlangan narxga qarab almashadi,Oshxona,no
+Qazilik Xod-Dog 30 ming,Xod-Dog,30000,"Qazi, tuxum va sous",Oshxona,no
+Qazilik Xod-Dog 35 ming,Xod-Dog,35000,"Qazi, tuxum va sous",Oshxona,no
+Qazilik Xod-Dog 40 ming,Xod-Dog,40000,"Qazi, tuxum va sous",Oshxona,no
+Qazilik Xod-Dog 45 ming,Xod-Dog,45000,"Qazi, tuxum va sous",Oshxona,no
+Qazilik Xod-Dog 50 ming,Xod-Dog,50000,"Qazi, tuxum va sous",Oshxona,no
+Chuchvara (uy usulida),Nonushta va ichimlik,30000,Smetana va ko‘katlar bilan,Oshxona,no
+Qovurilgan tuxum,Nonushta va ichimlik,3000,1 dona,Oshxona,no
+Sosiska,Nonushta va ichimlik,3000,1 dona,Oshxona,no
+Kolbasa,Nonushta va ichimlik,8000,100 gramm,Oshxona,no
+Choy,Nonushta va ichimlik,3000,"Qora yoki ko‘k, choynak",Oshxona,no
+Yarimta non,Nonushta va ichimlik,3000,Tandir patir,Oshxona,no
+Butun non,Nonushta va ichimlik,6000,Tandir patir,Oshxona,no
+Salqin ichimliklar,Nonushta va ichimlik,10000,"Coca-Cola, Fanta, Pepsi yoki sharbat, 0.5 L / banka",Oshxona,no
+Mujskoy Kapriz,Salat va shirinlik,35000,"Mol go‘shti, kolbasa, pishloq, tuxum",Oshxona,no
+Olivier,Salat va shirinlik,35000,Klassik salat,Oshxona,no
+Cezar,Salat va shirinlik,35000,"Tovuq filesi, suxarik, parmezan",Oshxona,no
+Smak,Salat va shirinlik,35000,"Bedana tuxumi, pomidor, kolbasa, pishloq",Oshxona,no
+Sveji salat,Salat va shirinlik,10000,"Pomidor, bodring, piyoz",Oshxona,no
+Shirinliklar 20 ming,Salat va shirinlik,20000,Tort yoki pirojniy,Oshxona,no
+Shirinliklar 25 ming,Salat va shirinlik,25000,Tort yoki pirojniy,Oshxona,no
+Shirinliklar 30 ming,Salat va shirinlik,30000,Tort yoki pirojniy,Oshxona,no
